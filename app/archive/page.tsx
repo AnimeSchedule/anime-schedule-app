@@ -8,7 +8,9 @@ export const metadata = {
 };
 
 export default async function ArchivePage() {
-  const archiveResponse = await fetchArchive();
+  // Fetch fresh so an incomplete (still-enriching) payload is never pinned in
+  // Next's Data Cache; live updates then arrive via client-side polling.
+  const archiveResponse = await fetchArchive({ noStore: true });
   const archive = archiveResponse.archive || [];
 
   return (
@@ -16,7 +18,7 @@ export default async function ArchivePage() {
       <div className="w-full max-w-7xl">
         <ArchiveHeader totalCount={archive.length} />
         <div>
-          <ArchiveContent archive={archive} />
+          <ArchiveContent initialData={archiveResponse} />
         </div>
       </div>
     </div>

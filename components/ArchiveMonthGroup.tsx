@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import HorizontalScroller from "./HorizontalScroller";
 
 function formatMonthYear(monthKey: string): string {
+  if (monthKey === "pending") return "Recently added";
   const [year, month] = monthKey.split("-");
   const date = new Date(parseInt(year), parseInt(month) - 1);
   return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
@@ -59,7 +60,7 @@ export default function ArchiveMonthGroup({
       <HorizontalScroller>
         {items.map((anime, index) => (
           <motion.button
-            key={`${anime.id}-${index}`}
+            key={`${anime.id ?? anime.url}-${index}`}
             variants={itemVariants}
             onClick={() => onAnimeClick(anime)}
             aria-label={`View details for ${anime.title_english || anime.title}`}
@@ -77,8 +78,8 @@ export default function ArchiveMonthGroup({
                 className="absolute inset-0 w-full h-full object-cover"
               />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-[color:var(--text-muted)] font-semibold tracking-wide bg-slate-900">
-                NO POSTER
+              <div className="absolute inset-0 flex items-center justify-center p-3 text-center text-xs font-semibold tracking-wide text-slate-300 bg-[linear-gradient(135deg,#1a1225_0%,#0d0a12_55%,#17121c_100%)]">
+                <span className="line-clamp-4">{anime.title_english || anime.title}</span>
               </div>
             )}
 
@@ -87,7 +88,7 @@ export default function ArchiveMonthGroup({
               <p className="text-white font-bold text-sm line-clamp-2">
                 {anime.title_english || anime.title}
               </p>
-              {anime.score && (
+              {anime.score != null && (
                 <p className="text-amber-200 text-xs mt-1 flex items-center gap-1">
                   ⭐ {anime.score}
                 </p>

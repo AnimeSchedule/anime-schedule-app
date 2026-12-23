@@ -283,7 +283,7 @@ export default function AnimeModal({
 
             {/* ── Body ── */}
             <div className="px-4 sm:px-6 pt-4 pb-2">
-              {initial.synopsis && (
+              {initial.synopsis ? (
                 <div className="mb-3">
                   <p
                     className={`text-sm text-gray-300/90 whitespace-pre-line leading-relaxed ${
@@ -302,6 +302,10 @@ export default function AnimeModal({
                     </button>
                   )}
                 </div>
+              ) : (
+                <p className="mb-3 text-sm italic text-[color:var(--text-muted)]">
+                  Synopsis not available yet
+                </p>
               )}
 
               {initial.url && (

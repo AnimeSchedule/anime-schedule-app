@@ -44,40 +44,42 @@ export default function DayTabs({ days }: { days: Day[] }) {
   return (
     <div className="flex flex-col items-center w-full">
       {/* Tabs */}
-      <nav
-        aria-label="Select day"
-        role="tablist"
-        className="sticky top-12 z-20 w-full mb-5 sm:mb-6 rounded-2xl bg-[color:var(--surface-0)] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-[color:var(--surface-border)] overflow-x-auto no-scrollbar"
-      >
-        <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 min-w-max">
-        {sorted.map(d => {
-          const isActive = active.toLowerCase() === d.day.toLowerCase();
+      <div className="sticky top-[3.75rem] z-20 w-full mb-5 sm:mb-6 before:content-[''] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:bg-[color:var(--bg-0)]/30 before:backdrop-blur-md before:pointer-events-none">
+        <nav
+          aria-label="Select day"
+          role="tablist"
+          className="w-full rounded-2xl bg-[color:var(--surface-0)] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-[color:var(--surface-border)] overflow-x-auto no-scrollbar"
+        >
+          <div className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 min-w-max">
+          {sorted.map(d => {
+            const isActive = active.toLowerCase() === d.day.toLowerCase();
 
-          return (
-            <button
-              key={d.day}
-              type="button"
-              role="tab"
-              onClick={() => setActive(d.day)}
-              aria-selected={isActive}
-              tabIndex={isActive ? 0 : -1}
-              className={classNames(
-                "px-4 sm:px-5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm whitespace-nowrap active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/60",
-                {
-                  // active
-                  "bg-orange-300/16 text-orange-100 shadow-lg border border-orange-300/35": isActive,
+            return (
+              <button
+                key={d.day}
+                type="button"
+                role="tab"
+                onClick={() => setActive(d.day)}
+                aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
+                className={classNames(
+                  "px-4 sm:px-5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm whitespace-nowrap active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/60",
+                  {
+                    // active
+                    "bg-orange-300/16 text-orange-100 shadow-lg border border-orange-300/35": isActive,
 
-                  // inactive
-                  "text-[color:var(--text-muted)] hover:bg-white/5 hover:text-gray-200 active:bg-white/10": !isActive,
-                }
-              )}
-            >
-              {d.day[0].toUpperCase() + d.day.slice(1)}
-            </button>
-          );
-        })}
-        </div>
-      </nav>
+                    // inactive
+                    "text-[color:var(--text-muted)] hover:bg-white/5 hover:text-gray-200 active:bg-white/10": !isActive,
+                  }
+                )}
+              >
+                {d.day[0].toUpperCase() + d.day.slice(1)}
+              </button>
+            );
+          })}
+          </div>
+        </nav>
+      </div>
 
       {/* Floating Today button */}
       <AnimatePresence>

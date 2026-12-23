@@ -5,6 +5,7 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 function formatMonthYear(monthKey: string): string {
+  if (monthKey === "pending") return "Recently added";
   const [year, month] = monthKey.split("-");
   const date = new Date(parseInt(year), parseInt(month) - 1);
   return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
@@ -36,7 +37,7 @@ export default function ArchiveListView({
           <div className="space-y-3">
             {monthItems.map((anime, index) => (
               <motion.button
-                key={`${anime.id}-${index}`}
+                key={`${anime.id ?? anime.url}-${index}`}
                 onClick={() => onAnimeClick(anime)}
                 aria-label={`View details for ${anime.title_english || anime.title}`}
                 whileHover={{ x: 4 }}
@@ -54,8 +55,8 @@ export default function ArchiveListView({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[color:var(--text-muted)] text-xs font-semibold bg-slate-900">
-                        NO POSTER
+                      <div className="w-full h-full flex items-center justify-center p-2 text-center text-[10px] font-semibold text-slate-300 bg-[linear-gradient(135deg,#1a1225_0%,#0d0a12_55%,#17121c_100%)]">
+                        <span className="line-clamp-3">{anime.title_english || anime.title}</span>
                       </div>
                     )}
                   </div>
@@ -66,11 +67,13 @@ export default function ArchiveListView({
                       {anime.title_english || anime.title}
                     </h3>
 
-                    {anime.synopsis && (
-                      <p className="text-sm text-[color:var(--text-muted)] mb-3 line-clamp-2 leading-relaxed">
-                        {anime.synopsis}
-                      </p>
-                    )}
+                    <p className="text-sm text-[color:var(--text-muted)] mb-3 line-clamp-2 leading-relaxed">
+                      {anime.synopsis || (
+                        <span className="italic text-[color:var(--text-muted)]/70">
+                          Synopsis not available yet
+                        </span>
+                      )}
+                    </p>
 
                     <div className="mb-3 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
@@ -104,9 +107,15 @@ export default function ArchiveListView({
                     {/* Date Range */}
                     <p className="text-xs text-[color:var(--text-muted)] flex items-center gap-1.5">
                       <FaRegCalendarAlt size={10} />
-                      {new Date(anime.end_date).toLocaleDateString()}
-                      <span className="text-white/20 mx-0.5">&middot;</span>
-                      {anime.num_episodes} episode{anime.num_episodes !== 1 ? "s" : ""}
+                      {anime.end_date && !Number.isNaN(new Date(anime.end_date).getTime())
+                        ? new Date(anime.end_date).toLocaleDateString()
+                        : "Date pending"}
+                      {anime.num_episodes != null && (
+                        <>
+                          <span className="text-white/20 mx-0.5">&middot;</span>
+                          {anime.num_episodes} episode{anime.num_episodes !== 1 ? "s" : ""}
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>

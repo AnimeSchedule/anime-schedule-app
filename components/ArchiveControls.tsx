@@ -29,7 +29,7 @@ export default function ArchiveControls({
   resultCount: number;
 }) {
   return (
-    <div className="mb-8 space-y-4 surface-panel rounded-2xl p-4 sm:p-5 sticky top-12 z-30 before:content-[''] before:absolute before:-top-1 before:left-0 before:right-0 before:h-1 before:bg-[color:var(--bg-0)] before:pointer-events-auto">
+    <div className="mb-8 space-y-4 surface-panel rounded-2xl p-4 sm:p-5 sticky top-[3.75rem] z-30 before:content-[''] before:absolute before:inset-x-0 before:-top-[13px] before:h-3 before:bg-[color:var(--bg-0)]/30 before:backdrop-blur-md before:pointer-events-none">
       {/* Search Bar - Full width */}
       <div className="relative w-full">
         <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-200/70 pointer-events-none" />
