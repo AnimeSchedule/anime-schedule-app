@@ -2,6 +2,7 @@
 # 🌸 Anime Schedule - Modern Weekly Anime Release Tracker
 
 [![CI](https://github.com/AnimeSchedule/anime-schedule-app/actions/workflows/ci.yml/badge.svg)](https://github.com/AnimeSchedule/anime-schedule-app/actions/workflows/ci.yml)
+[![Deploy App](https://github.com/AnimeSchedule/anime-schedule-app/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/AnimeSchedule/anime-schedule-app/actions/workflows/deploy.yml)
 
 A **clean and modern** anime schedule tracker that fetches **detailed weekly airing schedules** and provides **quick torrent access** for each show.
 
@@ -88,10 +89,12 @@ http://localhost:3000
 
 ## CI and Vercel deployment
 
-Pull requests to `main` run the build check. Pushes to `main` and manual
-workflow runs on `main` deploy to Vercel only after that check passes. Vercel's
-automatic Git deployments are disabled for `main` to prevent duplicate
-production deployments; preview deployments for other branches remain enabled.
+Pull requests to `main` run CI without deploying. Pushes to `main` run CI
+independently and also run **Deploy App**, which calls CI again and deploys to
+Vercel only if that check passes. Manual deployment runs on `main` use the same
+gate. Vercel's automatic Git deployments are disabled for `main` to prevent
+duplicate production deployments; preview deployments for other branches remain
+enabled.
 
 Before pushing this configuration, add these repository secrets under
 **Settings → Secrets and variables → Actions**:
