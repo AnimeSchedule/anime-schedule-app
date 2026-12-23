@@ -86,4 +86,24 @@ App will run at:
 http://localhost:3000
 ```
 
+## CI and Vercel deployment
+
+Pull requests to `main` run the build check. Pushes to `main` and manual
+workflow runs on `main` deploy to Vercel only after that check passes. Vercel's
+automatic Git deployments are disabled for `main` to prevent duplicate
+production deployments; preview deployments for other branches remain enabled.
+
+Before pushing this configuration, add these repository secrets under
+**Settings → Secrets and variables → Actions**:
+
+* `VERCEL_TOKEN`: a Vercel access token with access to the project.
+* `VERCEL_ORG_ID`: the ID of the Vercel account or team owning the project.
+* `VERCEL_PROJECT_ID`: the ID of the Vercel project.
+
+Use `vercel link` locally to link the project and find the IDs in
+`.vercel/project.json`. Keep the access token secret. Set
+`ANIMESCHEDULE_API_URL` and `NEXT_PUBLIC_NYAA_API_URL` in the Vercel project's
+production environment; the workflow pulls those settings for its build.
+Without the GitHub secrets, the production deployment will fail.
+
 ---
